@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back story of idanis</title>
+    <style>
+        :root {
+            --bg-color: #fce4ec;
+            --card-bg: #ffffff;
+            --accent-pink: #ff4081;
+            --text-dark: #37474f;
+            --btn-hover: #f50057;
+            --secret-red: #ff1744;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Mobile Phone Container */
+        .phone-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 380px;
+            min-height: 520px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            padding: 25px;
+            border: 4px solid #f8bbd0;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #f48fb1;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--accent-pink);
+            font-size: 1.3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Slide Content Area */
+        .slide-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #880e4f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slide-card {
+            background: #fff5f8;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-pink);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Glowing Red Secret Button */
+        .secret-btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ff5252, #d50000);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 23, 68, 0.8);
+            animation: pulseGlow 1.2s infinite alternate;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .btn-red:active {
+            transform: scale(0.96);
+        }
+
+        /* Pitch Black Screen Overlay */
+        .blackout-screen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: zoomFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .the-end-text {
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 64, 129, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .btn-restart {
+            background: transparent;
+            color: #888;
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-restart:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Navigation Controls */
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .step-indicator {
+            font-size: 0.8rem;
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        .btn-next {
+            background-color: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-next:hover {
+            background-color: var(--btn-hover);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 10px rgba(255, 23, 68, 0.6); }
+            to { box-shadow: 0 0 25px rgba(255, 23, 68, 1); }
+        }
+
+        @keyframes zoomFade {
+            from { opacity: 0; transform: scale(1.05); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container" id="phone-app">
+        
+        <!-- Pitch Black Ending Screen -->
+        <div class="blackout-screen" id="blackout">
+            <div class="the-end-text">THE END</div>
+            <button class="btn-restart" onclick="restartApp()">🔄 Start Over</button>
+        </div>
+
+        <!-- App Header -->
+        <div class="header">
+            <h1>Back story of idanis</h1>
+            <div class="subtitle">The World's Most Annoying Girl 👑</div>
+        </div>
+
+        <!-- Slides Content -->
+        <div class="slide-container">
+
+            <!-- Section 1: Intro -->
+            <div class="slide active">
+                <div class="slide-title">1. Meet Idanis 😼</div>
+                <div class="slide-card">
+                    Meet <strong>Idanis</strong>. If annoying people was an official sport, she’d take home a gold medal every single day. She has endless energy, zero volume control, and a magical ability to test everyone's patience!
+                </div>
+            </div>
+
+            <!-- Section 2: Food & Drinks -->
+            <div class="slide">
+                <div class="slide-title">2. Food & Fuel 🍫🥛</div>
+                <div class="slide-card">
+                    Her entire existence runs on <strong>chocolate milk</strong>. She drinks it for breakfast, lunch, and late-night chaos. If you hand her regular milk, prepare for a 20-minute dramatic speech about how you ruined her day.
+                </div>
+            </div>
+
+            <!-- Section 3: Sticker Addiction -->
+            <div class="slide">
+                <div class="slide-title">3. Sticker Spam 🦄📱</div>
+                <div class="slide-card">
+                    You can't chat with Idanis without getting spammed. She sends about 50 cat stickers for a simple "yes". Offline, she sticks glittery decals on laptops, phone cases, and your back when you're not looking.
+                </div>
+            </div>
+
+            <!-- Section 4: Cupcake Obsession -->
+            <div class="slide">
+                <div class="slide-title">4. Cupcake Royalty 🧁🍓</div>
+                <div class="slide-card">
+                    Her ultimate craving? <strong>Strawberry cupcakes</strong> with extra thick frosting! She will literally announce: <em>"If you loved me, you'd buy me a strawberry cupcake right now,"</em> with dramatic flair while you're trying to work.
+                </div>
+            </div>
+
+            <!-- Section 5: Favorite Colors -->
+            <div class="slide">
+                <div class="slide-title">5. Favorite Colors 🌈✨</div>
+                <div class="slide-card">
+                    Ask her favorite color and she won't pick just one—<strong>she loves EVERY color in existence!</strong> Pink, neon green, dark purple, glitter rainbow—if it exists, it’s her favorite. Matching outfits? Never heard of them.
+                </div>
+            </div>
+
+            <!-- Section 6: Cats & Conclusion -->
+            <div class="slide">
+                <div class="slide-title">6. Cat Kingdom 🐱👑</div>
+                <div class="slide-card">
+                    At the end of the day, her life revolves around her love for cats. Despite the sticker trail, the lingering chocolate milk cups, and constant demands for strawberry cake... everyone tolerates her sweet, chaotic self!
+                </div>
+            </div>
+
+            <!-- Section 7: Secret Surprise Step -->
+            <div class="slide">
+                <div class="slide-title">7. Special Surprise 🎁</div>
+                <div class="slide-card">
+                    You made it to the end! Click the button below to claim your secret surprise from Pheonix...
+                </div>
+
+                <div class="secret-btn-container">
+                    <button class="btn-red" id="secret-btn" onclick="triggerBlackout()">
+                        🔥 Secret Surprise from Pheonix 🔥
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls" id="controls">
+            <span class="step-indicator" id="step-count">1 / 6</span>
+            <button class="btn-next" id="next-btn" onclick="nextSlide()">Next ➔</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const stepCount = document.getElementById('step-count');
+        const nextBtn = document.getElementById('next-btn');
+
+        function nextSlide() {
+            // Hide current slide
+            slides[currentSlide].classList.remove('active');
+
+            // Move forward
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+            }
+
+            // Show new slide
+            slides[currentSlide].classList.add('active');
+
+            // Update UI
+            if (currentSlide < 6) {
+                stepCount.textContent = `${currentSlide + 1} / 6`;
+                nextBtn.style.display = "block";
+            } else {
+                // Hide normal controls on the red button page
+                stepCount.textContent = `Bonus`;
+                nextBtn.style.display = "none";
+            }
+        }
+
+        function triggerBlackout() {
+            // Turn the whole screen pitch black and reveal ONLY "THE END"
+            document.getElementById('blackout').style.display = 'flex';
+            document.body.style.backgroundColor = '#000000';
+        }
+
+        function restartApp() {
+            // Hide pitch black overlay
+            document.getElementById('blackout').style.display = 'none';
+            document.body.style.backgroundColor = 'var(--bg-color)';
+
+            // Reset slides
+            slides[currentSlide].classList.remove('active');
+            currentSlide = 0;
+            slides[currentSlide].classList.add('active');
+
+            // Restore controls
+            stepCount.textContent = `1 / 6`;
+            nextBtn.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
